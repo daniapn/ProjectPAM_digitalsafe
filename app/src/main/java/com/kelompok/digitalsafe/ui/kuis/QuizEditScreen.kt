@@ -34,6 +34,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kelompok.digitalsafe.ui.common.LoadingBox
 import com.kelompok.digitalsafe.ui.common.ScreenHeader
+import androidx.compose.ui.tooling.preview.Preview
+import com.kelompok.digitalsafe.ui.theme.ProjectPAM_digitalsafeTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -175,4 +177,26 @@ private fun Field(
         minLines = minLines,
         modifier = Modifier.fillMaxWidth()
     )
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun QuestionEditorPreview() {
+    ProjectPAM_digitalsafeTheme {
+        QuestionEditor(
+            index = 0,
+            q = QuestionDraft(
+                question = "Apa yang dimaksud phishing?",
+                optionA = "Penipuan yang menyamar sebagai pihak tepercaya",
+                optionB = "Jenis game online",
+                optionC = "Aplikasi pengedit foto",
+                optionD = "Merek ponsel",
+                correct = "A",
+                explanation = "Phishing bertujuan mencuri data pribadi."
+            ),
+            canDelete = true,
+            onChange = {},
+            onDelete = {}
+        )
+    }
 }

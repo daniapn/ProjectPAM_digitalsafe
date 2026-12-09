@@ -22,6 +22,9 @@ import com.kelompok.digitalsafe.ui.common.ErrorText
 import com.kelompok.digitalsafe.ui.common.LoadingBox
 import com.kelompok.digitalsafe.ui.common.OnResume
 import com.kelompok.digitalsafe.ui.common.ScreenHeader
+import androidx.compose.ui.tooling.preview.Preview
+import com.kelompok.digitalsafe.data.model.EducationalContent
+import com.kelompok.digitalsafe.ui.theme.ProjectPAM_digitalsafeTheme
 
 @Composable
 fun BookmarkScreen(
@@ -58,5 +61,25 @@ fun BookmarkScreen(
                 }
             }
         }
+    }
+}
+@Preview(showBackground = true)
+@Composable
+private fun BookmarkItemPreview() {
+    ProjectPAM_digitalsafeTheme {
+        ContentCard(
+            content = EducationalContent(
+                id = "1",
+                categoryId = 2,
+                title = "Menjaga Password dan Kode OTP",
+                content = "Password adalah kunci akun kamu. Gunakan password yang panjang dan unik."
+            ),
+            onClick = {},
+            trailing = {
+                IconButton(onClick = {}) {
+                    Icon(Icons.Filled.Delete, contentDescription = "Hapus bookmark")
+                }
+            }
+        )
     }
 }

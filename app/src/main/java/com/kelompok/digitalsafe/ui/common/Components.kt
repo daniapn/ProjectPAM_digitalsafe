@@ -36,6 +36,8 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import coil.compose.AsyncImage
 import com.kelompok.digitalsafe.data.model.EducationalContent
+import androidx.compose.ui.tooling.preview.Preview
+import com.kelompok.digitalsafe.ui.theme.ProjectPAM_digitalsafeTheme
 
 @Composable
 fun LoadingBox(modifier: Modifier = Modifier) {
@@ -153,5 +155,21 @@ fun OnResume(action: () -> Unit) {
 fun StubScreen(name: String) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Text("Layar $name belum dibuat")
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun ContentCardPreview() {
+    ProjectPAM_digitalsafeTheme {
+        ContentCard(
+            content = EducationalContent(
+                id = "1",
+                categoryId = 1,
+                title = "Mengenali Phishing dan Tautan Berbahaya",
+                content = "Phishing adalah penipuan yang menyamar sebagai pihak tepercaya untuk mencuri data pribadi."
+            ),
+            onClick = {}
+        )
     }
 }
