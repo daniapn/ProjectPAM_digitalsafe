@@ -34,6 +34,8 @@ import com.kelompok.digitalsafe.ui.common.ErrorText
 import com.kelompok.digitalsafe.ui.common.LoadingBox
 import com.kelompok.digitalsafe.ui.common.OnResume
 import com.kelompok.digitalsafe.ui.common.ScreenHeader
+import androidx.compose.ui.tooling.preview.Preview
+import com.kelompok.digitalsafe.ui.theme.ProjectPAM_digitalsafeTheme
 
 @Composable
 fun SecurityCheckScreen(
@@ -192,4 +194,20 @@ fun riskColor(risk: String): Color = when (risk) {
     "Rendah" -> Color(0xFF2E7D32)
     "Sedang" -> Color(0xFFF9A825)
     else -> Color(0xFFC62828)
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun SecurityResultPreview() {
+    ProjectPAM_digitalsafeTheme {
+        SecurityResultContent(
+            result = SecurityResult(
+                score = 60,
+                riskLevel = "Sedang",
+                recommendations = listOf("Aktifkan autentikasi dua faktor pada akun utama.")
+            ),
+            onRepeat = {},
+            onHistory = {}
+        )
+    }
 }
