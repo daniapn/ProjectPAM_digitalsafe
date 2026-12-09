@@ -13,3 +13,5 @@
 .externalNativeBuild
 .cxx
 local.properties
+.idea_backup/
+.idea_local_backup2/
